@@ -12,7 +12,7 @@ Press Ctrl+Shift+Space to show and hide. Type.
 
 ## Install
 
-Requires Xcode Command Line Tools (`xcode-select --install`).
+Requires macOS 15 or later and Xcode Command Line Tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/fivethirty/ftpad

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ftpad",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v15)],
     targets: [
         .executableTarget(
             name: "ftpad",
