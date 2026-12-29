@@ -79,10 +79,20 @@ class PadWindow: NSObject, NSWindowDelegate {
     }
 
     func show() {
-        window.center()
+        centerOnPrimaryScreen()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         window.makeFirstResponder(textView)
+    }
+
+    private func centerOnPrimaryScreen() {
+        // screens.first is always the primary display; NSScreen.main follows keyboard focus.
+        // Sits slightly above center vertically, matching NSWindow.center().
+        guard let area = NSScreen.screens.first?.visibleFrame else { return window.center() }
+        window.setFrameOrigin(NSPoint(
+            x: (area.midX - window.frame.width / 2).rounded(),
+            y: (area.minY + (area.height - window.frame.height) * 0.75).rounded()
+        ))
     }
 
     func hide() {
